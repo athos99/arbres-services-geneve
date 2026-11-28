@@ -19,7 +19,7 @@ Site web vitrine de l'entreprise **Arbres Services Genève**, fondée par **Bend
 ```
 arbres-services-geneve/
 ├── index.html              # Page d'accueil (FR)
-├── services.html           # Prestations détaillées (FR)
+├── service.html           # Prestations détaillées (FR)
 ├── equipe.html             # Bendik & l'équipe (FR)
 ├── valeurs.html            # Approche & valeurs (FR)
 ├── en/                     # Version anglaise (4 pages)
@@ -59,7 +59,7 @@ arbres-services-geneve/
 
 **Changer le texte d'un bouton :**
 ```html
-<a href="services.html" class="btn btn-outline-white">Découvrir nos services</a>
+<a href="service.html" class="btn btn-outline-white">Découvrir nos services</a>
 ```
 
 ---
@@ -93,7 +93,7 @@ Le site n'a pas (encore) de page galerie séparée. Les photos sont intégrées 
 ### Étapes
 
 1. **Déposez la photo** dans le dossier `images/` (ex: `mon-nouveau-chantier.jpeg`).
-2. **Ouvrez un des fichiers `.html`** concernés (ex: `index.html`, `services.html`, `equipe.html`).
+2. **Ouvrez un des fichiers `.html`** concernés (ex: `index.html`, `service.html`, `equipe.html`).
 3. **Trouvez un bloc `<img>` existant** et copiez-le, par exemple :
    ```html
    <img src="images/grimpeurs.jpeg" alt="Deux arboristes-grimpeurs procédant à l'allègement du houppier" loading="lazy">
@@ -115,7 +115,7 @@ Le site n'a pas (encore) de page galerie séparée. Les photos sont intégrées 
 ## 🔄 Mettre à jour les versions anglaise et allemande
 
 Le site a 3 versions linguistiques :
-- **FR** : fichiers à la racine (`index.html`, `services.html`, etc.)
+- **FR** : fichiers à la racine (`index.html`, `service.html`, etc.)
 - **EN** : fichiers dans le dossier `en/`
 - **DE** : fichiers dans le dossier `de/`
 
