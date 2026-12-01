@@ -1,0 +1,277 @@
+@font-face {
+  font-family: "Mountains of Christmas";
+  src: url("../fonts/mountains-of-christmas/MountainsofChristmas-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+.noel-effects {
+  --team-width: min(50%, 38rem);
+  --flight-height: clamp(13rem, 33vh, 19rem);
+  --flight-duration: 12s;
+  --flight-delay: -4.5s;
+  --flight-left: 3%;
+  --flight-center: calc((100% - var(--team-width)) / 2);
+  --flight-right: calc(97% - var(--team-width));
+}
+
+.noel-controls:not([hidden]) {
+  position: fixed;
+  right: max(0.75rem, env(safe-area-inset-right));
+  bottom: max(0.75rem, env(safe-area-inset-bottom));
+  z-index: 5000;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+
+.noel-controls button {
+  min-height: 44px;
+  padding: 0.45rem 0.9rem;
+  border: 1px solid #a6b7aa;
+  border-radius: 0.55rem;
+  background: #fffdf8;
+  color: #183a30;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 2px 8px #15312b24;
+}
+
+.noel-controls button:hover,
+.noel-controls [aria-pressed="true"] {
+  background: #dce9df;
+}
+
+.noel-controls button:focus-visible {
+  outline: 2px solid #184737;
+  outline-offset: 2px;
+}
+
+.noel-airspace,
+.noel-snow {
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.noel-airspace {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 100vh;
+  z-index: 4000;
+}
+
+.noel-snow {
+  position: fixed;
+  inset: 0;
+  z-index: 4500;
+}
+
+.noel-greeting {
+  position: absolute;
+  inset-inline: 0;
+  top: calc(var(--flight-height) - 1rem);
+  margin: 0;
+  padding: 0.18em 0;
+  transform: translateY(-50%);
+  color: #8f252a;
+  font: 700 clamp(2.75rem, 9vw, 7rem)/1.1 "Mountains of Christmas", Georgia, serif;
+  text-align: center;
+  text-shadow: 0 0.05em #d2ae74, 0 0.09em 0.16em #4d29284d;
+  -webkit-text-stroke: 0.055em #fff4d8;
+  paint-order: stroke fill;
+  opacity: 0;
+}
+
+.noel-effects[data-ready] .noel-greeting {
+  animation: noel-greeting calc(2 * var(--flight-duration)) linear var(--flight-delay) infinite;
+}
+
+.noel-flight {
+  position: absolute;
+  inset-inline: 0;
+  top: var(--flight-height);
+  transform: translate3d(var(--flight-center), 0, 0);
+}
+
+.noel-effects[data-ready] .noel-flight {
+  animation: noel-fly var(--flight-duration) linear var(--flight-delay) infinite;
+}
+
+.noel-effects[data-replay] :is(.noel-flight, .noel-greeting) {
+  animation-delay: 0s;
+}
+
+.noel-team {
+  width: var(--team-width);
+  transform: translateY(-50%);
+  filter: drop-shadow(0 10px 10px #081a2580);
+}
+
+.noel-team img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.noel-effects[data-ready] .noel-team {
+  animation: noel-bob 1.9s ease-in-out infinite;
+}
+
+.noel-gallop {
+  display: none;
+  position: absolute;
+  inset: 0;
+  background-repeat: no-repeat;
+  /* Six columns by four rows, played left to right at twelve frames per second. */
+  background-size: 600% 400%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .noel-effects[data-gallop] .noel-team img {
+    opacity: 0;
+  }
+
+  .noel-effects[data-ready][data-gallop] .noel-gallop {
+    display: block;
+    background-image: url("../images/noel/nuit-galop.webp");
+    animation:
+      noel-gallop-columns 0.5s steps(6, end) infinite,
+      noel-gallop-rows 2s steps(4, end) infinite;
+  }
+}
+
+@keyframes noel-gallop-columns {
+  from { background-position-x: 0; }
+  to { background-position-x: 120%; }
+}
+
+@keyframes noel-gallop-rows {
+  from { background-position-y: 0; }
+  to { background-position-y: 133.333333%; }
+}
+
+.noel-flake {
+  position: absolute;
+  top: -0.5rem;
+  left: var(--flake-x);
+  width: var(--flake-size);
+  height: var(--flake-size);
+  border-radius: 50%;
+  background: #f7fdff;
+  box-shadow: 0 0 0 1px #4b6b7e57;
+  opacity: var(--flake-opacity);
+  animation: noel-fall var(--flake-speed) linear var(--flake-delay) infinite;
+}
+
+.noel-flake:nth-child(7n) {
+  box-shadow: 0 0 0 1px #4b6b7e57, 0 0 6px 1px #f7fdffad;
+}
+
+.noel-effects[data-paused] :is(.noel-flight, .noel-team, .noel-flake, .noel-greeting),
+.noel-effects[data-paused][data-gallop] .noel-gallop {
+  animation-play-state: paused;
+}
+
+@keyframes noel-fly {
+  0% { transform: translate3d(calc(-1 * var(--team-width) - 2rem), 8px, 0); }
+  25% { transform: translate3d(var(--flight-left), -13px, 0); }
+  43% { transform: translate3d(var(--flight-center), -24px, 0); }
+  63% { transform: translate3d(var(--flight-right), -10px, 0); }
+  89%, 100% { transform: translate3d(calc(100% + 3rem), -34px, 0); }
+}
+
+/* The greeting follows the back of the sleigh during the first of two flights. */
+@keyframes noel-greeting {
+  0%, 12.5% {
+    opacity: 0;
+    clip-path: inset(0 calc(100% - var(--flight-left)) 0 0);
+  }
+  21.5% {
+    opacity: 1;
+    clip-path: inset(0 calc(100% - var(--flight-center)) 0 0);
+  }
+  31.5% {
+    opacity: 1;
+    clip-path: inset(0 calc(100% - var(--flight-right)) 0 0);
+  }
+  44.5%, 48% {
+    opacity: 1;
+    clip-path: inset(0);
+  }
+  54%, 100% {
+    opacity: 0;
+    clip-path: inset(0);
+  }
+}
+
+@keyframes noel-bob {
+  0%, 100% { transform: translateY(-50%) rotate(-1deg); }
+  50% { transform: translateY(calc(-50% - 8px)) rotate(1deg); }
+}
+
+@keyframes noel-fall {
+  to { transform: translate3d(var(--flake-wind), calc(100vh + 1rem), 0) rotate(180deg); }
+}
+
+@media (max-width: 768px) {
+  .noel-effects {
+    --team-width: min(88%, 28rem);
+    --flight-height: clamp(16rem, 34vh, 18rem);
+  }
+
+  .noel-flake:nth-child(n + 49) {
+    display: none;
+  }
+
+  .noel-preview .contact-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .noel-preview .contact-detail-item > :last-child {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (max-width: 400px) {
+  .noel-preview .target-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .noel-preview .zone-box {
+    padding-inline: 1.25rem;
+  }
+
+  .noel-preview .zone-box .section-title {
+    font-size: 1.9rem;
+  }
+
+  .noel-preview .emergency-text {
+    min-width: 0;
+  }
+
+  .noel-preview .emergency-call {
+    max-width: 100%;
+    padding-inline: 0.8rem;
+    font-size: 1rem;
+    white-space: normal;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .noel-effects[data-ready] :is(.noel-flight, .noel-team, .noel-flake, .noel-greeting) {
+    animation: none;
+  }
+
+  .noel-flake {
+    transform: translateY(var(--flake-still));
+  }
+
+  .noel-airspace,
+  .noel-effects .noel-controls {
+    display: none;
+  }
+}
