@@ -160,4 +160,329 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
+  <!-- ==================== COLOGNY ==================== -->
+  <url>
+    <loc>https://arbres-services-geneve.ch/cologny.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr-CH" href="https://arbres-services-geneve.ch/cologny.html"/>
+    <xhtml:link rel="alternate" hreflang="en-CH" href="https://arbres-services-geneve.ch/en/cologny.html"/>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://arbres-services-geneve.ch/de/cologny.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arbres-services-geneve.ch/cologny.html"/>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://arbres-services-geneve.ch/en/cologny.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr-CH" href="https://arbres-services-geneve.ch/cologny.html"/>
+    <xhtml:link rel="alternate" hreflang="en-CH" href="https://arbres-services-geneve.ch/en/cologny.html"/>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://arbres-services-geneve.ch/de/cologny.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arbres-services-geneve.ch/cologny.html"/>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://arbres-services-geneve.ch/de/cologny.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr-CH" href="https://arbres-services-geneve.ch/cologny.html"/>
+    <xhtml:link rel="alternate" hreflang="en-CH" href="https://arbres-services-geneve.ch/en/cologny.html"/>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://arbres-services-geneve.ch/de/cologny.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arbres-services-geneve.ch/cologny.html"/>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <!-- ==================== VANDŒUVRES ==================== -->
+  <url>
+    <loc>https://arbres-services-geneve.ch/vandoeuvres.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr-CH" href="https://arbres-services-geneve.ch/vandoeuvres.html"/>
+    <xhtml:link rel="alternate" hreflang="en-CH" href="https://arbres-services-geneve.ch/en/vandoeuvres.html"/>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://arbres-services-geneve.ch/de/vandoeuvres.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arbres-services-geneve.ch/vandoeuvres.html"/>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://arbres-services-geneve.ch/en/vandoeuvres.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr-CH" href="https://arbres-services-geneve.ch/vandoeuvres.html"/>
+    <xhtml:link rel="alternate" hreflang="en-CH" href="https://arbres-services-geneve.ch/en/vandoeuvres.html"/>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://arbres-services-geneve.ch/de/vandoeuvres.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arbres-services-geneve.ch/vandoeuvres.html"/>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://arbres-services-geneve.ch/de/vandoeuvres.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr-CH" href="https://arbres-services-geneve.ch/vandoeuvres.html"/>
+    <xhtml:link rel="alternate" hreflang="en-CH" href="https://arbres-services-geneve.ch/en/vandoeuvres.html"/>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://arbres-services-geneve.ch/de/vandoeuvres.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arbres-services-geneve.ch/vandoeuvres.html"/>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <!-- ==================== COLLONGE-BELLERIVE ==================== -->
+  <url>
+    <loc>https://arbres-services-geneve.ch/collonge-bellerive.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr-CH" href="https://arbres-services-geneve.ch/collonge-bellerive.html"/>
+    <xhtml:link rel="alternate" hreflang="en-CH" href="https://arbres-services-geneve.ch/en/collonge-bellerive.html"/>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://arbres-services-geneve.ch/de/collonge-bellerive.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arbres-services-geneve.ch/collonge-bellerive.html"/>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://arbres-services-geneve.ch/en/collonge-bellerive.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr-CH" href="https://arbres-services-geneve.ch/collonge-bellerive.html"/>
+    <xhtml:link rel="alternate" hreflang="en-CH" href="https://arbres-services-geneve.ch/en/collonge-bellerive.html"/>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://arbres-services-geneve.ch/de/collonge-bellerive.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arbres-services-geneve.ch/collonge-bellerive.html"/>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://arbres-services-geneve.ch/de/collonge-bellerive.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr-CH" href="https://arbres-services-geneve.ch/collonge-bellerive.html"/>
+    <xhtml:link rel="alternate" hreflang="en-CH" href="https://arbres-services-geneve.ch/en/collonge-bellerive.html"/>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://arbres-services-geneve.ch/de/collonge-bellerive.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arbres-services-geneve.ch/collonge-bellerive.html"/>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <!-- ==================== PREGNY-CHAMBÉSY ==================== -->
+  <url>
+    <loc>https://arbres-services-geneve.ch/pregny-chambesy.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr-CH" href="https://arbres-services-geneve.ch/pregny-chambesy.html"/>
+    <xhtml:link rel="alternate" hreflang="en-CH" href="https://arbres-services-geneve.ch/en/pregny-chambesy.html"/>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://arbres-services-geneve.ch/de/pregny-chambesy.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arbres-services-geneve.ch/pregny-chambesy.html"/>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://arbres-services-geneve.ch/en/pregny-chambesy.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr-CH" href="https://arbres-services-geneve.ch/pregny-chambesy.html"/>
+    <xhtml:link rel="alternate" hreflang="en-CH" href="https://arbres-services-geneve.ch/en/pregny-chambesy.html"/>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://arbres-services-geneve.ch/de/pregny-chambesy.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arbres-services-geneve.ch/pregny-chambesy.html"/>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://arbres-services-geneve.ch/de/pregny-chambesy.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr-CH" href="https://arbres-services-geneve.ch/pregny-chambesy.html"/>
+    <xhtml:link rel="alternate" hreflang="en-CH" href="https://arbres-services-geneve.ch/en/pregny-chambesy.html"/>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://arbres-services-geneve.ch/de/pregny-chambesy.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arbres-services-geneve.ch/pregny-chambesy.html"/>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <!-- ==================== CHÊNE-BOUGERIES ==================== -->
+  <url>
+    <loc>https://arbres-services-geneve.ch/chene-bougeries.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr-CH" href="https://arbres-services-geneve.ch/chene-bougeries.html"/>
+    <xhtml:link rel="alternate" hreflang="en-CH" href="https://arbres-services-geneve.ch/en/chene-bougeries.html"/>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://arbres-services-geneve.ch/de/chene-bougeries.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arbres-services-geneve.ch/chene-bougeries.html"/>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://arbres-services-geneve.ch/en/chene-bougeries.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr-CH" href="https://arbres-services-geneve.ch/chene-bougeries.html"/>
+    <xhtml:link rel="alternate" hreflang="en-CH" href="https://arbres-services-geneve.ch/en/chene-bougeries.html"/>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://arbres-services-geneve.ch/de/chene-bougeries.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arbres-services-geneve.ch/chene-bougeries.html"/>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://arbres-services-geneve.ch/de/chene-bougeries.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr-CH" href="https://arbres-services-geneve.ch/chene-bougeries.html"/>
+    <xhtml:link rel="alternate" hreflang="en-CH" href="https://arbres-services-geneve.ch/en/chene-bougeries.html"/>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://arbres-services-geneve.ch/de/chene-bougeries.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arbres-services-geneve.ch/chene-bougeries.html"/>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <!-- ==================== ANIÈRES ==================== -->
+  <url>
+    <loc>https://arbres-services-geneve.ch/anieres.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr-CH" href="https://arbres-services-geneve.ch/anieres.html"/>
+    <xhtml:link rel="alternate" hreflang="en-CH" href="https://arbres-services-geneve.ch/en/anieres.html"/>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://arbres-services-geneve.ch/de/anieres.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arbres-services-geneve.ch/anieres.html"/>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://arbres-services-geneve.ch/en/anieres.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr-CH" href="https://arbres-services-geneve.ch/anieres.html"/>
+    <xhtml:link rel="alternate" hreflang="en-CH" href="https://arbres-services-geneve.ch/en/anieres.html"/>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://arbres-services-geneve.ch/de/anieres.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arbres-services-geneve.ch/anieres.html"/>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://arbres-services-geneve.ch/de/anieres.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr-CH" href="https://arbres-services-geneve.ch/anieres.html"/>
+    <xhtml:link rel="alternate" hreflang="en-CH" href="https://arbres-services-geneve.ch/en/anieres.html"/>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://arbres-services-geneve.ch/de/anieres.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arbres-services-geneve.ch/anieres.html"/>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <!-- ==================== GENTHOD ==================== -->
+  <url>
+    <loc>https://arbres-services-geneve.ch/genthod.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr-CH" href="https://arbres-services-geneve.ch/genthod.html"/>
+    <xhtml:link rel="alternate" hreflang="en-CH" href="https://arbres-services-geneve.ch/en/genthod.html"/>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://arbres-services-geneve.ch/de/genthod.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arbres-services-geneve.ch/genthod.html"/>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://arbres-services-geneve.ch/en/genthod.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr-CH" href="https://arbres-services-geneve.ch/genthod.html"/>
+    <xhtml:link rel="alternate" hreflang="en-CH" href="https://arbres-services-geneve.ch/en/genthod.html"/>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://arbres-services-geneve.ch/de/genthod.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arbres-services-geneve.ch/genthod.html"/>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://arbres-services-geneve.ch/de/genthod.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr-CH" href="https://arbres-services-geneve.ch/genthod.html"/>
+    <xhtml:link rel="alternate" hreflang="en-CH" href="https://arbres-services-geneve.ch/en/genthod.html"/>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://arbres-services-geneve.ch/de/genthod.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arbres-services-geneve.ch/genthod.html"/>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <!-- ==================== CORSIER ==================== -->
+  <url>
+    <loc>https://arbres-services-geneve.ch/corsier.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr-CH" href="https://arbres-services-geneve.ch/corsier.html"/>
+    <xhtml:link rel="alternate" hreflang="en-CH" href="https://arbres-services-geneve.ch/en/corsier.html"/>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://arbres-services-geneve.ch/de/corsier.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arbres-services-geneve.ch/corsier.html"/>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://arbres-services-geneve.ch/en/corsier.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr-CH" href="https://arbres-services-geneve.ch/corsier.html"/>
+    <xhtml:link rel="alternate" hreflang="en-CH" href="https://arbres-services-geneve.ch/en/corsier.html"/>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://arbres-services-geneve.ch/de/corsier.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arbres-services-geneve.ch/corsier.html"/>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://arbres-services-geneve.ch/de/corsier.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr-CH" href="https://arbres-services-geneve.ch/corsier.html"/>
+    <xhtml:link rel="alternate" hreflang="en-CH" href="https://arbres-services-geneve.ch/en/corsier.html"/>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://arbres-services-geneve.ch/de/corsier.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arbres-services-geneve.ch/corsier.html"/>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <!-- ==================== CHOULEX ==================== -->
+  <url>
+    <loc>https://arbres-services-geneve.ch/choulex.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr-CH" href="https://arbres-services-geneve.ch/choulex.html"/>
+    <xhtml:link rel="alternate" hreflang="en-CH" href="https://arbres-services-geneve.ch/en/choulex.html"/>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://arbres-services-geneve.ch/de/choulex.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arbres-services-geneve.ch/choulex.html"/>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://arbres-services-geneve.ch/en/choulex.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr-CH" href="https://arbres-services-geneve.ch/choulex.html"/>
+    <xhtml:link rel="alternate" hreflang="en-CH" href="https://arbres-services-geneve.ch/en/choulex.html"/>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://arbres-services-geneve.ch/de/choulex.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arbres-services-geneve.ch/choulex.html"/>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://arbres-services-geneve.ch/de/choulex.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr-CH" href="https://arbres-services-geneve.ch/choulex.html"/>
+    <xhtml:link rel="alternate" hreflang="en-CH" href="https://arbres-services-geneve.ch/en/choulex.html"/>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://arbres-services-geneve.ch/de/choulex.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arbres-services-geneve.ch/choulex.html"/>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <!-- ==================== HERMANCE ==================== -->
+  <url>
+    <loc>https://arbres-services-geneve.ch/hermance.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr-CH" href="https://arbres-services-geneve.ch/hermance.html"/>
+    <xhtml:link rel="alternate" hreflang="en-CH" href="https://arbres-services-geneve.ch/en/hermance.html"/>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://arbres-services-geneve.ch/de/hermance.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arbres-services-geneve.ch/hermance.html"/>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://arbres-services-geneve.ch/en/hermance.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr-CH" href="https://arbres-services-geneve.ch/hermance.html"/>
+    <xhtml:link rel="alternate" hreflang="en-CH" href="https://arbres-services-geneve.ch/en/hermance.html"/>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://arbres-services-geneve.ch/de/hermance.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arbres-services-geneve.ch/hermance.html"/>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://arbres-services-geneve.ch/de/hermance.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr-CH" href="https://arbres-services-geneve.ch/hermance.html"/>
+    <xhtml:link rel="alternate" hreflang="en-CH" href="https://arbres-services-geneve.ch/en/hermance.html"/>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://arbres-services-geneve.ch/de/hermance.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arbres-services-geneve.ch/hermance.html"/>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <!-- ==================== BELLEVUE ==================== -->
+  <url>
+    <loc>https://arbres-services-geneve.ch/bellevue.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr-CH" href="https://arbres-services-geneve.ch/bellevue.html"/>
+    <xhtml:link rel="alternate" hreflang="en-CH" href="https://arbres-services-geneve.ch/en/bellevue.html"/>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://arbres-services-geneve.ch/de/bellevue.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arbres-services-geneve.ch/bellevue.html"/>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://arbres-services-geneve.ch/en/bellevue.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr-CH" href="https://arbres-services-geneve.ch/bellevue.html"/>
+    <xhtml:link rel="alternate" hreflang="en-CH" href="https://arbres-services-geneve.ch/en/bellevue.html"/>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://arbres-services-geneve.ch/de/bellevue.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arbres-services-geneve.ch/bellevue.html"/>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://arbres-services-geneve.ch/de/bellevue.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr-CH" href="https://arbres-services-geneve.ch/bellevue.html"/>
+    <xhtml:link rel="alternate" hreflang="en-CH" href="https://arbres-services-geneve.ch/en/bellevue.html"/>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://arbres-services-geneve.ch/de/bellevue.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arbres-services-geneve.ch/bellevue.html"/>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <!-- ==================== VEYRIER ==================== -->
+  <url>
+    <loc>https://arbres-services-geneve.ch/veyrier.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr-CH" href="https://arbres-services-geneve.ch/veyrier.html"/>
+    <xhtml:link rel="alternate" hreflang="en-CH" href="https://arbres-services-geneve.ch/en/veyrier.html"/>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://arbres-services-geneve.ch/de/veyrier.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arbres-services-geneve.ch/veyrier.html"/>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://arbres-services-geneve.ch/en/veyrier.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr-CH" href="https://arbres-services-geneve.ch/veyrier.html"/>
+    <xhtml:link rel="alternate" hreflang="en-CH" href="https://arbres-services-geneve.ch/en/veyrier.html"/>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://arbres-services-geneve.ch/de/veyrier.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arbres-services-geneve.ch/veyrier.html"/>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://arbres-services-geneve.ch/de/veyrier.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr-CH" href="https://arbres-services-geneve.ch/veyrier.html"/>
+    <xhtml:link rel="alternate" hreflang="en-CH" href="https://arbres-services-geneve.ch/en/veyrier.html"/>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://arbres-services-geneve.ch/de/veyrier.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arbres-services-geneve.ch/veyrier.html"/>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <!-- ==================== TROINEX ==================== -->
+  <url>
+    <loc>https://arbres-services-geneve.ch/troinex.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr-CH" href="https://arbres-services-geneve.ch/troinex.html"/>
+    <xhtml:link rel="alternate" hreflang="en-CH" href="https://arbres-services-geneve.ch/en/troinex.html"/>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://arbres-services-geneve.ch/de/troinex.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arbres-services-geneve.ch/troinex.html"/>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://arbres-services-geneve.ch/en/troinex.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr-CH" href="https://arbres-services-geneve.ch/troinex.html"/>
+    <xhtml:link rel="alternate" hreflang="en-CH" href="https://arbres-services-geneve.ch/en/troinex.html"/>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://arbres-services-geneve.ch/de/troinex.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arbres-services-geneve.ch/troinex.html"/>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://arbres-services-geneve.ch/de/troinex.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr-CH" href="https://arbres-services-geneve.ch/troinex.html"/>
+    <xhtml:link rel="alternate" hreflang="en-CH" href="https://arbres-services-geneve.ch/en/troinex.html"/>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://arbres-services-geneve.ch/de/troinex.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arbres-services-geneve.ch/troinex.html"/>
+    <lastmod>2026-12-01</lastmod>
+  </url>
 </urlset>
