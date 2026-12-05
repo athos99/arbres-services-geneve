@@ -6,7 +6,33 @@
 document.addEventListener('DOMContentLoaded', () => {
   initMobileMenu();
 
+  const year = document.getElementById('current-year');
+  if (year) year.textContent = new Date().getFullYear();
 });
+
+if (isChristmasSeason()) {
+  // Resolve from this file and load a classic script, including on file:// pages.
+  const noelScript = document.createElement('script');
+  noelScript.src = new URL('noel.js', document.currentScript.src).href;
+  noelScript.addEventListener('load', () => noelScript.remove(), { once: true });
+  noelScript.addEventListener('error', () => {
+    noelScript.remove();
+    console.error('Impossible de charger l’animation de Noël.', noelScript.src);
+  }, { once: true });
+  document.head.append(noelScript);
+}
+
+function isChristmasSeason() {
+  const dateParts = new Intl.DateTimeFormat('fr-CH', {
+    timeZone: 'Europe/Zurich',
+    month: 'numeric',
+    day: 'numeric',
+  }).formatToParts(new Date());
+  const month = Number(dateParts.find(part => part.type === 'month').value);
+  const day = Number(dateParts.find(part => part.type === 'day').value);
+
+  return month === 12 && day >= 5 && day <= 25;
+}
 
 /**
  * Gestion du menu mobile accessible
