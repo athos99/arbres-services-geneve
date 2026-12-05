@@ -1,13 +1,20 @@
 (()=> {
 'use strict';
 
-const canvas = document.querySelector('#scene');
-const context = canvas.getContext('2d');
 const W = 760, H = 480, duration = 8;
-const background = document.createElement('canvas');
-background.width = W * 2;
-background.height = H * 2;
-const paint = background.getContext('2d');
+const stopCookie = 'asg_nouvel_an_paused';
+const preferenceLifetime = 6 * 60 * 60;
+const canvas = document.createElement('canvas');
+canvas.width = W * 2;
+canvas.height = H * 2;
+canvas.setAttribute('role', 'img');
+const context = canvas.getContext('2d');
+if (!context) return;
+
+const tree = document.createElement('canvas');
+tree.width = canvas.width;
+tree.height = canvas.height;
+const paint = tree.getContext('2d');
 paint.scale(2, 2);
 const path = (c,d,color) => { c.fillStyle = color; c.fill(new Path2D(d)); };
 const stroke = (c,d,color,width) => {
@@ -22,41 +29,21 @@ function random() {
   seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
   return seed / 4294967296;
 }
-const sky = paint.createLinearGradient(0,0,0,H);
-sky.addColorStop(0,'#172e2a');
-sky.addColorStop(.58,'#567067');
-sky.addColorStop(.82,'#93a698');
-sky.addColorStop(1,'#465c4a');
-paint.fillStyle = sky;
-paint.fillRect(0,0,W,H);
-const glow = paint.createRadialGradient(615,103,12,615,103,280);
-glow.addColorStop(0,'#f9dfad66'); glow.addColorStop(1,'#f9dfad00');
-paint.fillStyle = glow; paint.fillRect(0,0,W,H);
-disk(paint,617,105,30,'#ebd5a5');
-path(paint,'M0 344L103 276 140 295 254 199 290 232 322 211 430 292 520 238 575 263 641 212 760 278V480H0Z','#82978e');
-path(paint,'M203 244l51-45 36 33 32-21 49 44-44-23-10 15-29-6-10 14-22-33-26 23-13-4z M605 240l36-28 55 30-43-9-12 8-9-11z','#c9d3bf');
-path(paint,'M0 310L90 282 157 311 236 282 329 329 393 293 477 326 558 292 630 310 713 256 760 276V480H0Z','#577269');
-path(paint,'M0 359L145 320 255 358 354 342 465 358 571 314 675 333 760 312V480H0Z','#446257');
-for (let i=0;i<99;i++) {
-  const x = random()*W, y = 365+random()*52, h=15+random()*54, a=h*.21;
-  path(paint,'M'+x+' '+(y-h)+'l'+(-a)+' '+(h*.63)+'h'+(a*.42)+'l'+(-a*.74)+' '+(h*.22)+'h'+(a*.52)+'l'+(-a*.38)+' '+(h*.16)+'h'+(a*2.36)+'l'+(-a*.38)+' '+(-h*.16)+'h'+(a*.52)+'l'+(-a*.74)+' '+(-h*.22)+'h'+(a*.42)+'Z',i%3===0?'#344e43':'#3c574c');
-}
-path(paint,'M0 428C124 405 225 433 327 431S499 404 615 428Q712 444 760 418V480H0Z','#213e32');
-path(paint,'M0 454C208 431 341 464 475 445S681 443 760 459V480H0Z','#192f26');
-for(let i=0;i<1100;i++){
-  const x=random()*W,y=random()*H,s=.4+random()*1.4;
-  paint.fillStyle=i%2?'#d9e2ba15':'#122a2219'; paint.fillRect(x,y,s,s);
-}
 const bark = paint.createLinearGradient(15,55,327,151);
 bark.addColorStop(0,'#2c2920'); bark.addColorStop(.38,'#534130'); bark.addColorStop(1,'#72583c');
-path(paint,'M0 480V0H112Q105 48 142 54C207 71 264 61 329 72Q374 82 453 63L567 42Q590 37 630 17L652 18Q610 50 572 61L463 91Q423 111 369 112L260 107Q193 102 128 121C96 144 91 213 80 263Q67 391 126 480Z',bark);
-path(paint,'M93 99Q115 63 182 53L272 15 298 9Q256 42 192 70L134 110Z','#594631');
-path(paint,'M326 76Q361 61 397 40L443 0H465Q435 39 397 61L360 89Z','#5b482f');
-stroke(paint,'M19 479Q32 415 22 316T63 126Q99 79 171 85T317 91Q390 107 469 77L574 52','#98784e77',3);
-stroke(paint,'M57 477Q66 404 52 336T83 154Q95 118 132 105T246 94 M14 207Q33 125 66 104 M75 477Q69 446 58 421 M365 101Q415 102 464 82','#211e1a88',3);
-stroke(paint,'M38 458Q44 404 35 380 M63 185Q49 251 60 307 M4 150Q37 110 82 90 M106 106Q145 88 178 95 M205 99Q231 91 261 96 M477 74L552 54','#bc965444',1.6);
+const trunk = new Path2D('M22 463Q55 440 56 406C63 351 49 310 56 249C59 194 68 144 75 118Q80 92 65 59L90 42Q100 65 128 66C204 59 270 62 329 72Q374 82 453 63L567 42Q590 37 630 22L652 24Q610 50 572 61L463 91Q423 111 369 112L260 107Q193 102 128 121C96 144 91 213 83 263Q69 373 106 432Q120 450 145 462Q112 464 91 451Q81 468 59 470L68 448Q46 461 22 463Z');
+paint.fillStyle = bark;
+paint.fill(trunk);
+path(paint,'M93 99Q115 63 182 53L272 27 298 22Q256 49 192 70L134 110Z','#594631');
+path(paint,'M326 76Q361 61 397 40L443 16 465 14Q435 43 397 61L360 89Z','#5b482f');
+paint.save();
+paint.clip(trunk);
+stroke(paint,'M43 455Q72 425 64 317T83 129Q99 79 171 85T317 91Q390 107 469 77L574 52','#98784e77',3);
+stroke(paint,'M78 459Q83 410 67 336T93 142Q108 113 132 105T246 94 M365 101Q415 102 464 82','#211e1a88',3);
+stroke(paint,'M62 426Q66 400 61 380 M74 185Q62 251 69 307 M106 106Q145 88 178 95 M205 99Q231 91 261 96 M477 74L552 54','#bc965444',1.6);
+paint.restore();
 const leaves=['#1b362d','#264539','#325243','#395a46','#517052','#779069'];
-const crowns=[[13,14,130,99],[153,-19,135,59],[260,-14,113,57],[393,-33,130,64],[520,-26,119,61],[720,-17,135,79],[740,37,55,59]];
+const crowns=[[99,53,54,23],[175,36,64,17],[268,36,64,16],[386,35,79,15],[498,34,68,14],[602,34,64,14],[680,40,46,16]];
 for (const [cx,cy,rx,ry] of crowns) {
   for(let i=0;i<32;i++){
     const a=random()*Math.PI*2,d=Math.sqrt(random()),x=cx+Math.cos(a)*rx*d,y=cy+Math.sin(a)*ry*d;
@@ -64,11 +51,6 @@ for (const [cx,cy,rx,ry] of crowns) {
     paint.beginPath(); paint.ellipse(x,y,9+random()*19,5+random()*10,-.6+random()*1.2,0,Math.PI*2); paint.fill();
   }
 }
-for(let i=0;i<92;i++){
-  const x=random()*W,y=438+random()*43,l=3+random()*9;
-  stroke(paint,'M'+x+' '+y+'l'+(random()*7-3)+' '+(-l),i%2?'#63815b55':'#9fa36b4a',.8);
-}
-
 const timber = document.createElement('canvas');
 timber.width=180; timber.height=180;
 const wood = timber.getContext('2d');
@@ -92,7 +74,7 @@ function rope(d,color='#ead39f'){
   stroke(context,d,'#ffffd65c',.7);
 }
 function pulley(x,y){
-  stroke(context,'M'+x+' '+(y-9)+'v-13','#332a22',5);
+  stroke(context,'M'+x+' '+(y-9)+'v-25','#332a22',5);
   disk(context,x,y,9,'#2d332c');disk(context,x,y,7,'#d5b271');
   disk(context,x,y,4.7,'#69583c');disk(context,x,y,1.7,'#eddbac');
 }
@@ -143,7 +125,6 @@ function climber(x,y,angle,saw){
 }
 function groundWorker(x,y,pull){
   context.save();context.translate(x,y);
-  context.fillStyle='#152b23aa';context.beginPath();context.ellipse(1,42,25,5,0,0,7);context.fill();
   limbs('M-4 4L-11 22 -15 39 M1 6L12 23 15 38','#4e6250',9);
   stroke(context,'M-15 39h-8 M15 39h8','#182a25',8);
   path(context,'M-13 -26L9 -25 13 0 6 10 -11 6Z','#9c5e35');
@@ -157,13 +138,14 @@ function groundWorker(x,y,pull){
 function draw(t){
   const c=context;
   c.setTransform(canvas.width/W,0,0,canvas.height/H,0,0);
-  c.drawImage(background,0,0,W,H);
+  c.clearRect(0,0,W,H);
+  c.drawImage(tree,0,0,W,H);
   const fin=smooth((t-6.25)/1.1);
   const rise=clamp((t-3.85)/2.55);
   const hoist=rise===1?1:rise-.028*Math.sin(rise*Math.PI*8)*Math.sin(rise*Math.PI);
   const landing=Math.max(0,t-6.4);
   const x7=515+Math.sin(rise*12)*9*(1-rise)+Math.sin(landing*11)*4*Math.exp(-landing*4);
-  const y7=lerp(534,218,hoist);
+  const y7=lerp(H+82,218,hoist);
   const cut=2.88;
   const falling=Math.max(0,t-cut);
   const rocking=Math.sin(t*2)*.015*(1-fin);
@@ -186,7 +168,7 @@ function draw(t){
   rope('M614 40Q'+(cx+13)+' '+(cy-51)+' '+(cx+5)+' '+(cy+4),'#c9b173');
   ['2','0','2'].forEach((v,i)=>numeral(v,points[i],218,rocking*(i%2?1:-1)));
   if(y6<570) numeral('6',x6,y6,rocking+falling*1.65);
-  if(y7<540) numeral('7',x7,y7,Math.sin(rise*12)*.12*(1-rise)+Math.sin(landing*11)*.07*Math.exp(-landing*4));
+  if(y7<550) numeral('7',x7,y7,Math.sin(rise*12)*.12*(1-rise)+Math.sin(landing*11)*.07*Math.exp(-landing*4));
   const cutting=t>1.65&&t<cut;
   climber(cx,cy,-.13+reach*.22,cutting?5+Math.sin(t*50)*3:0);
   groundWorker(wx,wy,pulse);
@@ -207,59 +189,222 @@ function draw(t){
       c.globalAlpha=(1-a)*.7;c.fillStyle=s.color;c.fillRect(0,0,s.size*1.15,s.size*.6);c.restore();
     }
   }
-  if(fin>0){
-    c.save();
-    sparks.slice(0,20).forEach((s,i)=>{
-      const x=140+(i*83)%464,y=108+(i*77)%228;
-      c.globalAlpha=fin*(.31+.24*Math.sin(i+t*4));
-      disk(c,x,y,1+s.size*.22,'#ffe1a4');
-    });
-    c.restore();
+}
+
+function hasStopCookie() {
+  try {
+    return document.cookie.split(';').some(cookie => cookie.trim() === stopCookie + '=1');
+  } catch {
+    return false;
   }
 }
 
-const button=document.querySelector('#play');
-const playControl=document.querySelector('#play-control');
-const note=document.querySelector('#scene-status');
-const progress=document.querySelector('#scene-progress');
-const welcome=document.querySelector('#new-year');
-const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
-let frame=0, elapsed=0, started=0, playing=false;
-function show(value){
-  elapsed=value; draw(elapsed);
-  progress.style.setProperty('--played',(elapsed/duration*100)+'%');
-  welcome.toggleAttribute('data-visible',elapsed>=6.55);
+function hasRememberedStop() {
+  if (hasStopCookie()) return true;
+
+  try {
+    return Number(window.localStorage.getItem(stopCookie)) > Date.now();
+  } catch {
+    return false;
+  }
 }
-function tick(now){
-  show(Math.min(duration,(now-started)/1000));
-  if(elapsed<duration){frame=requestAnimationFrame(tick);return;}
-  playing=false;
-  playControl.removeAttribute('data-playing');
-  button.textContent='Rejouer';
-  note.textContent='Bonne année 2027 !';
+
+function rememberStop(stopped) {
+  const maxAge = stopped ? preferenceLifetime : 0;
+  const secure = window.location.protocol === 'https:' ? '; Secure' : '';
+  try {
+    document.cookie = stopCookie + '=1; Path=/; Max-Age=' + maxAge + '; SameSite=Lax' + secure;
+  } catch {
+    // Les pages ouvertes en local peuvent encore utiliser le stockage local.
+  }
+
+  try {
+    if (stopped && !hasStopCookie()) {
+      window.localStorage.setItem(stopCookie, String(Date.now() + preferenceLifetime * 1000));
+    } else {
+      window.localStorage.removeItem(stopCookie);
+    }
+  } catch {
+    // La commande reste utilisable si le navigateur bloque les deux stockages.
+  }
 }
-function play(){
-  if(motion.matches){show(duration);button.textContent='Voir 2026';note.textContent='Bonne année 2027 !';return;}
-  if(elapsed>=duration)show(0);
-  started=performance.now()-elapsed*1000;
-  playing=true;
-  playControl.setAttribute('data-playing','');
-  button.textContent='Pause';
-  note.textContent='Animation en cours.';
-  frame=requestAnimationFrame(tick);
+
+function mount() {
+  const translations = {
+    fr: {
+      lang: 'fr-CH',
+      group: 'Animation du Nouvel An',
+      title: 'On élague l’année ...',
+      description: 'Un grimpeur sur corde décroche le 6 de 2026 et son collègue hisse un 7 à sa place.',
+      remove: 'Supprimer',
+      enable: 'Réactiver l’animation',
+      wishes: 'Bonne année 2027 !',
+      pause: 'Pause',
+      resume: 'Reprendre',
+      replay: 'Rejouer',
+      showPrevious: 'Voir 2026',
+      showNext: 'Voir 2027',
+    },
+    en: {
+      lang: 'en-CH',
+      group: 'New Year animation',
+      title: 'Pruning the year ...',
+      description: 'A rope-access arborist removes the 6 from 2026 and a colleague hoists a 7 into place.',
+      remove: 'Remove',
+      enable: 'Re-enable the animation',
+      wishes: 'Happy New Year 2027!',
+      pause: 'Pause',
+      resume: 'Resume',
+      replay: 'Replay',
+      showPrevious: 'Show 2026',
+      showNext: 'Show 2027',
+    },
+    de: {
+      lang: 'de-CH',
+      group: 'Neujahrsanimation',
+      title: 'Das Jahr stutzen ...',
+      description: 'Ein Baumpfleger am Seil löst die 6 von 2026 und sein Kollege zieht die 7 an ihre Stelle.',
+      remove: 'Entfernen',
+      enable: 'Animation wieder einschalten',
+      wishes: 'Frohes neues Jahr 2027!',
+      pause: 'Pause',
+      resume: 'Fortsetzen',
+      replay: 'Wiederholen',
+      showPrevious: '2026 zeigen',
+      showNext: '2027 zeigen',
+    },
+  };
+  const language = document.documentElement.lang.split('-')[0].toLowerCase();
+  const labels = translations[language] ?? translations.fr;
+
+  const anchor = document.createElement('div');
+  anchor.className = 'nouvel-an-anchor';
+  anchor.lang = labels.lang;
+  anchor.innerHTML = `
+    <div class="nouvel-an" role="group" aria-label="${labels.group}">
+      <div id="nouvel-an-scene" hidden>
+        <p class="nouvel-an__title">${labels.title}</p>
+        <p class="nouvel-an__wishes sr-only" role="status"></p>
+      </div>
+      <div class="nouvel-an__controls">
+        <button type="button" class="nouvel-an__play" hidden></button>
+        <button type="button" class="nouvel-an__toggle" aria-controls="nouvel-an-scene" aria-expanded="false">${labels.enable}</button>
+      </div>
+    </div>
+  `;
+
+  const overlay = anchor.querySelector('.nouvel-an');
+  const scene = overlay.querySelector('#nouvel-an-scene');
+  const title = overlay.querySelector('.nouvel-an__title');
+  const wishes = overlay.querySelector('.nouvel-an__wishes');
+  const playButton = overlay.querySelector('.nouvel-an__play');
+  const toggleButton = overlay.querySelector('.nouvel-an__toggle');
+  canvas.setAttribute('aria-label', labels.description);
+  canvas.textContent = labels.description;
+  title.after(canvas);
+
+  const header = document.querySelector('body > .site-header, body > header');
+  if (header) header.after(anchor);
+  else document.body.prepend(anchor);
+
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let frame = 0;
+  let elapsed = 0;
+  let started = 0;
+
+  function show(time) {
+    if ((time >= 6.55) !== (elapsed >= 6.55)) {
+      wishes.textContent = time >= 6.55 ? labels.wishes : '';
+    }
+    elapsed = time;
+    draw(elapsed);
+  }
+
+  function tick(now) {
+    show(Math.min(duration, (now - started) / 1000));
+    if (elapsed < duration) {
+      frame = requestAnimationFrame(tick);
+    } else {
+      frame = 0;
+      playButton.textContent = labels.replay;
+    }
+  }
+
+  function play() {
+    if (elapsed >= duration) show(0);
+    started = performance.now() - elapsed * 1000;
+    playButton.textContent = labels.pause;
+    frame = requestAnimationFrame(tick);
+  }
+
+  function pause() {
+    cancelAnimationFrame(frame);
+    frame = 0;
+  }
+
+  function showStill(time) {
+    show(time);
+    playButton.textContent = time === 0 ? labels.showNext : labels.showPrevious;
+  }
+
+  function applyMotionPreference() {
+    pause();
+    if (scene.hidden) return;
+
+    if (motion.matches) {
+      showStill(duration);
+    } else {
+      show(0);
+      play();
+    }
+  }
+
+  function setAnimationEnabled(enabled) {
+    if (enabled === !scene.hidden) return;
+
+    scene.hidden = !enabled;
+    playButton.hidden = !enabled;
+    anchor.toggleAttribute('data-active', enabled);
+    toggleButton.setAttribute('aria-expanded', String(enabled));
+    toggleButton.textContent = enabled ? labels.remove : labels.enable;
+    applyMotionPreference();
+  }
+
+  playButton.addEventListener('click', () => {
+    if (motion.matches) {
+      showStill(elapsed === 0 ? duration : 0);
+    } else if (frame) {
+      pause();
+      playButton.textContent = labels.resume;
+    } else {
+      play();
+    }
+  });
+
+  toggleButton.addEventListener('click', () => {
+    const enabled = scene.hidden;
+    setAnimationEnabled(enabled);
+    rememberStop(!enabled);
+  });
+
+  window.addEventListener('pageshow', event => {
+    if (event.persisted) setAnimationEnabled(!hasRememberedStop());
+  });
+
+  motion.addEventListener('change', applyMotionPreference);
+  setAnimationEnabled(!hasRememberedStop());
 }
-playControl.addEventListener('click',()=>{
-  if(motion.matches&&elapsed===duration){show(0);button.textContent='Voir 2027';note.textContent='2026 est suspendu dans les branches.';return;}
-  if(playing){cancelAnimationFrame(frame);playing=false;playControl.removeAttribute('data-playing');button.textContent='Reprendre';note.textContent='Animation en pause.';return;}
-  play();
-});
-motion.addEventListener('change',()=>{
-  if(playing){cancelAnimationFrame(frame);playing=false;}
-  playControl.removeAttribute('data-playing');
-  if(motion.matches){show(duration);button.textContent='Voir 2026';}
-  else {show(0);button.textContent='Lancer l’animation';}
-});
-if(motion.matches)play();
-else show(0);
+
+const stylesheet = document.createElement('link');
+stylesheet.rel = 'stylesheet';
+stylesheet.href = new URL('../css/nouvel-an.css', document.currentScript.src).href;
+stylesheet.addEventListener('load', () => {
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', mount, { once: true });
+  } else {
+    mount();
+  }
+}, { once: true });
+document.head.append(stylesheet);
 
 })();

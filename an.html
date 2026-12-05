@@ -40,8 +40,6 @@
     <link rel="shortcut icon" href="favicon.ico" />
     <!-- Feuilles de style -->
     <link rel="stylesheet" href="css/style.css" />
-    <link rel="stylesheet" href="css/nouvel-an.css" />
-
     <!-- Données structurées Schema.org : site, page d'accueil et organisation -->
     <script type="application/ld+json">
       {
@@ -290,28 +288,9 @@
             <span aria-hidden="true"> 🌿 </span>
             L’art de prendre soin de vos arbres
           </div>
-          <figure class="nouvel-an" aria-labelledby="nouvel-an-title">
-            <p id="nouvel-an-title" class="nouvel-an__title">On élague l’ancienne année.</p>
-            <div class="nouvel-an__stage">
-              <canvas id="scene" width="1520" height="960" role="img" aria-label="Quatre chiffres de bois suspendus dans un arbre. Un grimpeur sur corde découpe le 6, qui tombe dans un nuage de sciure. Son collègue hisse le 7 à la poulie pour former 2027.">
-                Le grimpeur décroche le 6 de 2026 et son collègue hisse un 7 à sa place.
-              </canvas>
-              <p class="nouvel-an__wishes" id="new-year" aria-hidden="true">Bonne année 2027 !</p>
-            </div>
-            <div class="nouvel-an__progress" id="scene-progress" aria-hidden="true" style="--played: 0%;"></div>
-            <figcaption class="nouvel-an__controls">
-              <button type="button" id="play-control" aria-controls="scene">
-                <span class="nouvel-an__play-mark" aria-hidden="true"></span>
-                <span id="play">Lancer l’animation</span>
-              </button>
-              <span>2026 → 2027 · 8 s</span>
-            </figcaption>
-          </figure>
-          <p id="scene-status" role="status" class="sr-only">2026 est suspendu dans les branches.</p>
           <!-- Titre principal -->
           <h1 id="hero-title" class="hero-title">Élagage technique, abattage délicat et soins aux arbres à Genève</h1>
           <!-- Phrase d'accroche officielle -->
-
           <p class="hero-text">
             Spécialistes de l’élagage technique sur corde et en nacelle, de l’abattage délicat et de l’entretien des arbres, nous mettons notre
             savoir-faire au service de vos espaces arborés. Une approche professionnelle et humaine, attentive à la santé de vos arbres et à votre sécurité.
@@ -322,8 +301,7 @@
             <a href="service.html" class="btn btn-outline-dark"> Découvrir nos services </a>
             <a href="tel:+41799217723" class="btn btn-emergency"> Urgence après des intempéries </a>
           </div>
-
-       <!-- Éléments de confiance / réassurance -->
+          <!-- Éléments de confiance / réassurance -->
           <div class="hero-trust">
             <div class="trust-item">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
@@ -790,7 +768,6 @@
     </footer>
     <!-- Script interactif -->
     <script src="js/main.js"></script>
-    <script src="js/nouvel-an.js"></script>
     <script>
       // Mise à jour automatique de l'année
       document.getElementById("current-year").textContent = new Date().getFullYear();

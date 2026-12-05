@@ -23,28 +23,19 @@ function trackHeaderHeight() {
   new ResizeObserver(updateHeight).observe(header);
 }
 
-if (isChristmasSeason()) {
-  // Resolve from this file and load a classic script, including on file:// pages.
-  const noelScript = document.createElement('script');
-  noelScript.src = new URL('noel.js', document.currentScript.src).href;
-  noelScript.addEventListener('load', () => noelScript.remove(), { once: true });
-  noelScript.addEventListener('error', () => {
-    noelScript.remove();
-    console.error('Impossible de charger l’animation de Noël.', noelScript.src);
+loadSeasonalAnimation('noel.js');
+loadSeasonalAnimation('nouvel-an.js');
+
+function loadSeasonalAnimation(filename) {
+  // Chemin relatif à main.js, y compris pour les pages ouvertes avec file://.
+  const script = document.createElement('script');
+  script.src = new URL(filename, document.currentScript.src).href;
+  script.addEventListener('load', () => script.remove(), { once: true });
+  script.addEventListener('error', () => {
+    script.remove();
+    console.error('Impossible de charger l’animation saisonnière.', script.src);
   }, { once: true });
-  document.head.append(noelScript);
-}
-
-function isChristmasSeason() {
-  const dateParts = new Intl.DateTimeFormat('fr-CH', {
-    timeZone: 'Europe/Zurich',
-    month: 'numeric',
-    day: 'numeric',
-  }).formatToParts(new Date());
-  const month = Number(dateParts.find(part => part.type === 'month').value);
-  const day = Number(dateParts.find(part => part.type === 'day').value);
-
-  return month === 12 && day >= 5 && day <= 25;
+  document.head.append(script);
 }
 
 /**

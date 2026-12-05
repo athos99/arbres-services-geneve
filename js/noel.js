@@ -1,4 +1,6 @@
 (() => {
+  if (!isChristmasSeason()) return;
+
   const stopCookie = 'asg_noel_paused';
   const preferenceLifetime = 6 * 60 * 60;
   const stylesheet = document.createElement('link');
@@ -6,6 +8,18 @@
   stylesheet.href = new URL('../css/noel.css', document.currentScript.src).href;
   stylesheet.addEventListener('load', showChristmas, { once: true });
   document.head.append(stylesheet);
+
+  function isChristmasSeason() {
+    const dateParts = new Intl.DateTimeFormat('fr-CH', {
+      timeZone: 'Europe/Zurich',
+      month: 'numeric',
+      day: 'numeric',
+    }).formatToParts(new Date());
+    const month = Number(dateParts.find(part => part.type === 'month').value);
+    const day = Number(dateParts.find(part => part.type === 'day').value);
+
+    return month === 12 && day >= 5 && day <= 25;
+  }
 
   function hasStopCookie() {
     try {
