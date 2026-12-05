@@ -238,10 +238,8 @@ function mount() {
       description: 'Un grimpeur sur corde décroche le 6 de 2026 et son collègue hisse un 7 à sa place.',
       remove: 'Supprimer',
       enable: 'Réactiver l’animation',
+      enableLabel: 'Réactiver l’animation du Nouvel An',
       wishes: 'Bonne année 2027 !',
-      pause: 'Pause',
-      resume: 'Reprendre',
-      replay: 'Rejouer',
       showPrevious: 'Voir 2026',
       showNext: 'Voir 2027',
     },
@@ -252,10 +250,8 @@ function mount() {
       description: 'A rope-access arborist removes the 6 from 2026 and a colleague hoists a 7 into place.',
       remove: 'Remove',
       enable: 'Re-enable the animation',
+      enableLabel: 'Re-enable the New Year animation',
       wishes: 'Happy New Year 2027!',
-      pause: 'Pause',
-      resume: 'Resume',
-      replay: 'Replay',
       showPrevious: 'Show 2026',
       showNext: 'Show 2027',
     },
@@ -266,10 +262,8 @@ function mount() {
       description: 'Ein Baumpfleger am Seil löst die 6 von 2026 und sein Kollege zieht die 7 an ihre Stelle.',
       remove: 'Entfernen',
       enable: 'Animation wieder einschalten',
+      enableLabel: 'Neujahrsanimation wieder einschalten',
       wishes: 'Frohes neues Jahr 2027!',
-      pause: 'Pause',
-      resume: 'Fortsetzen',
-      replay: 'Wiederholen',
       showPrevious: '2026 zeigen',
       showNext: '2027 zeigen',
     },
@@ -286,9 +280,9 @@ function mount() {
         <p class="nouvel-an__title">${labels.title}</p>
         <p class="nouvel-an__wishes sr-only" role="status"></p>
       </div>
-      <div class="nouvel-an__controls">
-        <button type="button" class="nouvel-an__play" hidden></button>
-        <button type="button" class="nouvel-an__toggle" aria-controls="nouvel-an-scene" aria-expanded="false">${labels.enable}</button>
+      <div class="nouvel-an__controls" hidden>
+        <button type="button" class="seasonal-button nouvel-an__still" hidden></button>
+        <button type="button" class="seasonal-button nouvel-an__toggle" aria-controls="nouvel-an-scene" aria-expanded="true">${labels.remove}</button>
       </div>
     </div>
   `;
@@ -297,8 +291,17 @@ function mount() {
   const scene = overlay.querySelector('#nouvel-an-scene');
   const title = overlay.querySelector('.nouvel-an__title');
   const wishes = overlay.querySelector('.nouvel-an__wishes');
-  const playButton = overlay.querySelector('.nouvel-an__play');
-  const toggleButton = overlay.querySelector('.nouvel-an__toggle');
+  const controls = overlay.querySelector('.nouvel-an__controls');
+  const stillButton = overlay.querySelector('.nouvel-an__still');
+  const removeButton = overlay.querySelector('.nouvel-an__toggle');
+  const enableButton = document.createElement('button');
+  enableButton.type = 'button';
+  enableButton.className = 'seasonal-button nouvel-an__enable';
+  enableButton.lang = labels.lang;
+  enableButton.textContent = labels.enable;
+  enableButton.setAttribute('aria-label', labels.enableLabel);
+  enableButton.setAttribute('aria-controls', scene.id);
+  enableButton.setAttribute('aria-expanded', 'false');
   canvas.setAttribute('aria-label', labels.description);
   canvas.textContent = labels.description;
   title.after(canvas);
@@ -306,6 +309,7 @@ function mount() {
   const header = document.querySelector('body > .site-header, body > header');
   if (header) header.after(anchor);
   else document.body.prepend(anchor);
+  getSeasonalControls().prepend(enableButton);
 
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   let frame = 0;
@@ -322,70 +326,56 @@ function mount() {
 
   function tick(now) {
     show(Math.min(duration, (now - started) / 1000));
-    if (elapsed < duration) {
-      frame = requestAnimationFrame(tick);
-    } else {
-      frame = 0;
-      playButton.textContent = labels.replay;
-    }
-  }
-
-  function play() {
-    if (elapsed >= duration) show(0);
-    started = performance.now() - elapsed * 1000;
-    playButton.textContent = labels.pause;
-    frame = requestAnimationFrame(tick);
-  }
-
-  function pause() {
-    cancelAnimationFrame(frame);
-    frame = 0;
+    frame = elapsed < duration ? requestAnimationFrame(tick) : 0;
   }
 
   function showStill(time) {
     show(time);
-    playButton.textContent = time === 0 ? labels.showNext : labels.showPrevious;
+    stillButton.textContent = time === 0 ? labels.showNext : labels.showPrevious;
   }
 
   function applyMotionPreference() {
-    pause();
+    cancelAnimationFrame(frame);
+    frame = 0;
     if (scene.hidden) return;
 
+    if (!motion.matches && document.activeElement === stillButton) removeButton.focus({ preventScroll: true });
+    stillButton.hidden = !motion.matches;
     if (motion.matches) {
       showStill(duration);
     } else {
       show(0);
-      play();
+      started = performance.now();
+      frame = requestAnimationFrame(tick);
     }
   }
 
   function setAnimationEnabled(enabled) {
     if (enabled === !scene.hidden) return;
 
+    const focused = document.activeElement;
     scene.hidden = !enabled;
-    playButton.hidden = !enabled;
+    controls.hidden = !enabled;
+    enableButton.hidden = enabled;
     anchor.toggleAttribute('data-active', enabled);
-    toggleButton.setAttribute('aria-expanded', String(enabled));
-    toggleButton.textContent = enabled ? labels.remove : labels.enable;
     applyMotionPreference();
+
+    if (enabled && focused === enableButton) removeButton.focus();
+    else if (!enabled && overlay.contains(focused)) enableButton.focus();
   }
 
-  playButton.addEventListener('click', () => {
-    if (motion.matches) {
-      showStill(elapsed === 0 ? duration : 0);
-    } else if (frame) {
-      pause();
-      playButton.textContent = labels.resume;
-    } else {
-      play();
-    }
+  stillButton.addEventListener('click', () => {
+    showStill(elapsed === 0 ? duration : 0);
   });
 
-  toggleButton.addEventListener('click', () => {
+  function toggleAnimation() {
     const enabled = scene.hidden;
     setAnimationEnabled(enabled);
     rememberStop(!enabled);
-  });
+  }
+
+  removeButton.addEventListener('click', toggleAnimation);
+  enableButton.addEventListener('click', toggleAnimation);
 
   window.addEventListener('pageshow', event => {
     if (event.persisted) setAnimationEnabled(!hasRememberedStop());

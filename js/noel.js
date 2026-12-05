@@ -92,8 +92,8 @@
     christmas.className = 'noel-effects';
     christmas.lang = labels.lang;
     christmas.innerHTML = `
-      <div class="container noel-controls" role="group" aria-label="${labels.group}" hidden>
-        <button type="button" id="noel-stop">${labels.stop}</button>
+      <div class="noel-controls" role="group" aria-label="${labels.group}" hidden>
+        <button type="button" id="noel-stop" class="seasonal-button">${labels.stop}</button>
       </div>
       <div id="noel-animation" aria-hidden="true" hidden>
         <div class="noel-airspace">
@@ -138,8 +138,7 @@
     if (window.location.pathname.endsWith('/noel.html')) {
       document.body.classList.add('noel-preview');
     }
-    const hero = document.querySelector('section.hero');
-    if (hero) hero.prepend(controls);
+    getSeasonalControls().append(controls);
 
     const header = document.querySelector('body > .site-header');
     if (header) {

@@ -38,6 +38,17 @@ function loadSeasonalAnimation(filename) {
   document.head.append(script);
 }
 
+function getSeasonalControls() {
+  const host = document.querySelector('main > .hero') ?? document.querySelector('main') ?? document.body;
+  let controls = host.querySelector(':scope > .seasonal-controls');
+  if (!controls) {
+    controls = document.createElement('div');
+    controls.className = 'container seasonal-controls';
+    host.prepend(controls);
+  }
+  return controls;
+}
+
 /**
  * Gestion du menu mobile accessible
  */
