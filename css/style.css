@@ -1206,7 +1206,9 @@ textarea:focus-visible,
 
 .footer-links a {
   color: #BDBDBD;
-  text-decoration: none;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
   font-size: 0.98rem;
 }
 
@@ -1214,6 +1216,18 @@ textarea:focus-visible,
 .footer-links a:focus {
   color: #FFFFFF;
   padding-left: 4px;
+}
+
+/* Lien identifiable sans recourir à la couleur (WCAG 1.4.1) */
+.site-footer a {
+  text-decoration: underline !important;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+.site-footer a:hover,
+.site-footer a:focus {
+  text-decoration-thickness: 2px;
 }
 
 .footer-bottom {
