@@ -114,6 +114,15 @@ img {
   display: block;
 }
 
+p,
+li,
+h1,
+h2,
+h3,
+h4 {
+  overflow-wrap: break-word;
+}
+
 a {
   color: var(--color-primary);
   text-decoration-thickness: 1.5px;
@@ -330,7 +339,8 @@ textarea:focus-visible,
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  white-space: nowrap;
+  white-space: normal;
+  overflow-wrap: anywhere;
   min-width: 0;
 }
 
@@ -599,7 +609,7 @@ textarea:focus-visible,
   align-items: center;
   gap: 1rem;
   flex: 1;
-  min-width: 280px;
+  min-width: 0;
 }
 
 .emergency-icon {
@@ -646,7 +656,9 @@ textarea:focus-visible,
   border-radius: var(--radius-sm);
   text-decoration: none;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-  white-space: nowrap;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  max-width: 100%;
 }
 
 .emergency-call:hover,
@@ -965,7 +977,7 @@ textarea:focus-visible,
 
 .target-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
   gap: 1.75rem;
   margin-top: 2rem;
   padding: 0 1.5rem 4rem 1.5rem;
@@ -1027,6 +1039,14 @@ textarea:focus-visible,
   display: flex;
   flex-direction: column;
   gap: 1rem;
+  min-width: 0;
+}
+
+.value-title,
+.value-desc,
+.target-title,
+.target-list li {
+  overflow-wrap: break-word;
 }
 
 .value-icon {
@@ -1060,6 +1080,14 @@ textarea:focus-visible,
   grid-template-columns: 1fr 1.3fr;
   gap: 3rem;
   align-items: start;
+}
+
+.contact-layout > * {
+  min-width: 0;
+}
+
+.contact-detail-item > * {
+  min-width: 0;
 }
 
 .contact-info-panel {
@@ -1103,6 +1131,7 @@ textarea:focus-visible,
   font-size: 1.15rem;
   font-weight: 600;
   color: var(--color-text-main);
+  overflow-wrap: anywhere;
 }
 
 .contact-detail-value a {
@@ -1275,10 +1304,6 @@ textarea:focus-visible,
     gap: 0.5rem;
   }
 
-  .topbar {
-    overflow-x: hidden;
-  }
-
   .swiss-badge {
     font-size: 0.9rem;
   }
@@ -1345,15 +1370,35 @@ textarea:focus-visible,
 
   .grid-2,
   .grid-3 {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
+}
+
+@media (max-width: 400px) {
+  .zone-box {
+    padding: 2rem 1.25rem;
+  }
+
+  .zone-box .section-title {
+    font-size: 1.9rem;
+  }
+
+  .founder-name {
+    font-size: 1.8rem;
+    overflow-wrap: anywhere;
+  }
+
+  .target-title,
+  .section-title,
+  .hero-title {
+    overflow-wrap: break-word;
+  }
 }
 
 /* ==========================================================================
    CLASSES UTILITAIRES POUR COULEURS DE TEXTE
    ========================================================================== */
-
 .text-white { color: #FFFFFF; }
 .text-light-warm { color: #D7CCC8; }
 .text-main { color: var(--color-text-main); }
