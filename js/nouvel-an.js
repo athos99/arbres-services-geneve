@@ -1,6 +1,29 @@
 (()=> {
 'use strict';
 
+const dateParts = new Intl.DateTimeFormat('fr-CH', {
+  timeZone: 'Europe/Zurich',
+  year: 'numeric',
+  month: 'numeric',
+  day: 'numeric',
+}).formatToParts(new Date());
+const month = Number(dateParts.find(part => part.type === 'month').value);
+const day = Number(dateParts.find(part => part.type === 'day').value);
+const inSeason = month === 1 || (month === 12 && day >= 26);
+if (!inSeason) return;
+
+// Janvier prolonge le passage d’année commencé en décembre.
+const currentYear = Number(dateParts.find(part => part.type === 'year').value);
+const outgoingYear = month === 1 ? currentYear - 1 : currentYear;
+const incomingYear = outgoingYear + 1;
+const incomingDigits = String(incomingYear);
+const outgoingDigits = String(outgoingYear).padStart(incomingDigits.length);
+const lastDigit = incomingDigits.length - 1;
+const digitScale = Math.min(1, 3 / lastDigit);
+const digitSpacing = 97 * digitScale;
+const digitSize = 143 * digitScale;
+const suspendedPositions = Array.from({length: lastDigit}, (_, index) => 515 - (lastDigit - index) * digitSpacing);
+
 const W = 760, H = 480, duration = 8;
 const stopCookie = 'asg_nouvel_an_paused';
 const preferenceLifetime = 6 * 60 * 60;
@@ -81,7 +104,7 @@ function pulley(x,y){
 function numeral(value,x,y,angle=0){
   context.save();
   context.translate(x,y); context.rotate(angle);
-  context.font='900 143px Arial, sans-serif';
+  context.font=`900 ${digitSize}px Arial, sans-serif`;
   context.textAlign='center'; context.textBaseline='middle'; context.lineJoin='round';
   context.shadowColor='#12271f91'; context.shadowOffsetY=9; context.shadowBlur=13;
   context.strokeStyle='#663b26'; context.lineWidth=8;
@@ -144,31 +167,31 @@ function draw(t){
   const rise=clamp((t-3.85)/2.55);
   const hoist=rise===1?1:rise-.028*Math.sin(rise*Math.PI*8)*Math.sin(rise*Math.PI);
   const landing=Math.max(0,t-6.4);
-  const x7=515+Math.sin(rise*12)*9*(1-rise)+Math.sin(landing*11)*4*Math.exp(-landing*4);
-  const y7=lerp(H+82,218,hoist);
+  const incomingX=515+Math.sin(rise*12)*9*(1-rise)+Math.sin(landing*11)*4*Math.exp(-landing*4);
+  const incomingY=lerp(H+82,218,hoist);
   const cut=2.88;
   const falling=Math.max(0,t-cut);
   const rocking=Math.sin(t*2)*.015*(1-fin);
   const hit=.69;
   const afterHit=Math.max(0,falling-hit);
-  const y6=218+355*Math.min(falling,hit)**2+afterHit*133-Math.sin(Math.min(1,afterHit/.37)*Math.PI)*25;
-  const x6=515+31*falling+afterHit*105;
+  const outgoingY=218+355*Math.min(falling,hit)**2+afterHit*133-Math.sin(Math.min(1,afterHit/.37)*Math.PI)*25;
+  const outgoingX=515+31*falling+afterHit*105;
   const reach=smooth((t-.3)/1.35)*(1-smooth((t-3.1)/1.15));
   const cx=lerp(658,564,reach), cy=lerp(296,129,reach);
   const pulse=rise>0&&rise<1?(1+Math.cos(rise*Math.PI*8))*5:0;
   const wx=674, wy=397;
-  const points=[225,321,418];
-  points.forEach((x,i)=>{
+  suspendedPositions.forEach((x,i)=>{
     rope('M'+x+' '+(i===0?103:106)+'Q'+(x+3)+' 137 '+x+' 153');
   });
-  rope('M'+x7+' '+(y7-53)+'L522 104Q528 95 537 100L'+(wx-30+pulse)+' '+(wy-20+pulse)+'q15 51 -22 61');
+  rope('M'+incomingX+' '+(incomingY-53)+'L522 104Q528 95 537 100L'+(wx-30+pulse)+' '+(wy-20+pulse)+'q15 51 -22 61');
   pulley(529,103);
-  if (t<cut) rope('M510 92Q511 115 '+x6+' 156','#dabe89');
+  if (t<cut) rope('M510 92Q511 115 '+outgoingX+' 156','#dabe89');
   else if(t<4.25) rope('M510 92q'+(-18*Math.sin(falling*8))+' 18 '+(-11*Math.sin(falling*8))+' 27','#dabe89');
   rope('M614 40Q'+(cx+13)+' '+(cy-51)+' '+(cx+5)+' '+(cy+4),'#c9b173');
-  ['2','0','2'].forEach((v,i)=>numeral(v,points[i],218,rocking*(i%2?1:-1)));
-  if(y6<570) numeral('6',x6,y6,rocking+falling*1.65);
-  if(y7<550) numeral('7',x7,y7,Math.sin(rise*12)*.12*(1-rise)+Math.sin(landing*11)*.07*Math.exp(-landing*4));
+  const suspendedDigits = rise === 1 ? incomingDigits : outgoingDigits;
+  suspendedPositions.forEach((x,i)=>numeral(suspendedDigits[i],x,218,rocking*(i%2?1:-1)));
+  if(outgoingY<570) numeral(outgoingDigits[lastDigit],outgoingX,outgoingY,rocking+falling*1.65);
+  if(incomingY<550) numeral(incomingDigits[lastDigit],incomingX,incomingY,Math.sin(rise*12)*.12*(1-rise)+Math.sin(landing*11)*.07*Math.exp(-landing*4));
   const cutting=t>1.65&&t<cut;
   climber(cx,cy,-.13+reach*.22,cutting?5+Math.sin(t*50)*3:0);
   groundWorker(wx,wy,pulse);
@@ -235,37 +258,37 @@ function mount() {
       lang: 'fr-CH',
       group: 'Animation du Nouvel An',
       title: 'On élague l’année ...',
-      description: 'Un grimpeur sur corde décroche le 6 de 2026 et son collègue hisse un 7 à sa place.',
+      description: `Deux élagueurs font passer les chiffres suspendus à l’arbre de ${outgoingYear} à ${incomingYear}.`,
       remove: 'Supprimer',
       enable: 'Réactiver l’animation',
       enableLabel: 'Réactiver l’animation du Nouvel An',
-      wishes: 'Bonne année 2027 !',
-      showPrevious: 'Voir 2026',
-      showNext: 'Voir 2027',
+      wishes: `Bonne année ${incomingYear} !`,
+      showPrevious: `Voir ${outgoingYear}`,
+      showNext: `Voir ${incomingYear}`,
     },
     en: {
       lang: 'en-CH',
       group: 'New Year animation',
       title: 'Pruning the year ...',
-      description: 'A rope-access arborist removes the 6 from 2026 and a colleague hoists a 7 into place.',
+      description: `Two arborists change the year hanging from the tree from ${outgoingYear} to ${incomingYear}.`,
       remove: 'Remove',
       enable: 'Re-enable the animation',
       enableLabel: 'Re-enable the New Year animation',
-      wishes: 'Happy New Year 2027!',
-      showPrevious: 'Show 2026',
-      showNext: 'Show 2027',
+      wishes: `Happy New Year ${incomingYear}!`,
+      showPrevious: `Show ${outgoingYear}`,
+      showNext: `Show ${incomingYear}`,
     },
     de: {
       lang: 'de-CH',
       group: 'Neujahrsanimation',
       title: 'Das Jahr stutzen ...',
-      description: 'Ein Baumpfleger am Seil löst die 6 von 2026 und sein Kollege zieht die 7 an ihre Stelle.',
+      description: `Zwei Baumpfleger ändern die am Baum hängende Jahreszahl von ${outgoingYear} auf ${incomingYear}.`,
       remove: 'Entfernen',
       enable: 'Animation wieder einschalten',
       enableLabel: 'Neujahrsanimation wieder einschalten',
-      wishes: 'Frohes neues Jahr 2027!',
-      showPrevious: '2026 zeigen',
-      showNext: '2027 zeigen',
+      wishes: `Frohes neues Jahr ${incomingYear}!`,
+      showPrevious: `${outgoingYear} zeigen`,
+      showNext: `${incomingYear} zeigen`,
     },
   };
   const language = document.documentElement.lang.split('-')[0].toLowerCase();
