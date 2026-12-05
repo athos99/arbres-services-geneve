@@ -5,10 +5,23 @@
 
 document.addEventListener('DOMContentLoaded', () => {
   initMobileMenu();
+  trackHeaderHeight();
 
   const year = document.getElementById('current-year');
   if (year) year.textContent = new Date().getFullYear();
 });
+
+function trackHeaderHeight() {
+  const header = document.querySelector('.site-header');
+  if (!header) return;
+
+  const updateHeight = () => {
+    document.documentElement.style.setProperty('--site-header-height', `${header.offsetHeight}px`);
+  };
+
+  updateHeight();
+  new ResizeObserver(updateHeight).observe(header);
+}
 
 if (isChristmasSeason()) {
   // Resolve from this file and load a classic script, including on file:// pages.
