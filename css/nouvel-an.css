@@ -37,7 +37,7 @@
   background: #fbf8ed;
   box-shadow: 0 16px 45px -20px #1d332b72;
 }
-.nouvel-an h2 {
+.nouvel-an .nouvel-an__title {
   margin: 0 0 .75rem;
   color: #284636;
   font-family: Georgia, serif;
