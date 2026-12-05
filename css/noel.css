@@ -8,7 +8,8 @@
 
 .noel-effects {
   --team-width: min(50%, 38rem);
-  --flight-height: clamp(13rem, 33vh, 19rem);
+  --preferred-flight-height: clamp(13rem, 33vh, 19rem);
+  --flight-height: min(var(--preferred-flight-height), max(0px, calc((100vh - var(--noel-header-bottom, 0px)) * 0.65)));
   --flight-duration: 12s;
   --flight-delay: -4.5s;
   --flight-left: 3%;
@@ -79,6 +80,7 @@ body:has(:focus-visible):not(:has(.noel-controls :focus-visible)) #noel-animatio
 .noel-snow {
   position: fixed;
   inset: 0;
+  clip-path: inset(var(--noel-header-bottom, 0px) 0 0);
   z-index: 950;
 }
 
@@ -231,7 +233,7 @@ body:has(:focus-visible):not(:has(.noel-controls :focus-visible)) #noel-animatio
 @media (max-width: 768px) {
   .noel-effects {
     --team-width: min(88%, 28rem);
-    --flight-height: clamp(16rem, 34vh, 18rem);
+    --preferred-flight-height: clamp(16rem, 34vh, 18rem);
   }
 
   .noel-flake:nth-child(n + 49) {

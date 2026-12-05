@@ -144,11 +144,27 @@
     const hero = document.querySelector('section.hero');
     if (hero) hero.prepend(controls);
 
-    const skipLink = document.querySelector('body > .skip-link');
-    if (skipLink) {
-      skipLink.after(christmas);
+    const header = document.querySelector('body > .site-header');
+    if (header) {
+      header.after(christmas);
+
+      function updateHeaderBottom() {
+        const bottom = Math.max(0, header.getBoundingClientRect().bottom);
+        christmas.style.setProperty('--noel-header-bottom', `${bottom}px`);
+      }
+
+      updateHeaderBottom();
+      window.addEventListener('scroll', updateHeaderBottom, { passive: true });
+      window.addEventListener('resize', updateHeaderBottom);
+
+      const headerObserver = new ResizeObserver(updateHeaderBottom);
+      headerObserver.observe(header);
+      const topbar = document.querySelector('body > .topbar');
+      if (topbar) headerObserver.observe(topbar);
     } else {
-      document.body.prepend(christmas);
+      const skipLink = document.querySelector('body > .skip-link');
+      if (skipLink) skipLink.after(christmas);
+      else document.body.prepend(christmas);
     }
     setAnimationEnabled(!hasRememberedStop());
     controls.hidden = false;
