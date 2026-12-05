@@ -20,6 +20,9 @@ Site vitrine de l’entreprise d’arboriculture et de paysagisme de Bendik Häu
 | Approche et valeurs | `valeurs.html` | `en/values.html` | `de/werte.html` |
 | Urgences après des intempéries | `urgence.html` | `en/emergency.html` | `de/notfall.html` |
 
+
+attention, si un lien sur une pages extérieur au site, ouvre le dans un nouvelle cible (target), il ne faut pas que l'utilisateur quitte le site.
+
 ### Pages locales (14 communes × 3 langues)
 
 Chaque commune dispose d’une page locale dans les trois langues, sur le même modèle que Cologny (page de référence) :
