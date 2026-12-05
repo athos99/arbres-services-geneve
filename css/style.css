@@ -1082,12 +1082,16 @@ textarea:focus-visible,
    ============================================================================== */
 .contact-layout {
   display: grid;
-  grid-template-columns: 1fr 1.3fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
   gap: 3rem;
   align-items: start;
 }
 
 .contact-layout > * {
+  min-width: 0;
+}
+
+.contact-info-panel {
   min-width: 0;
 }
 
@@ -1291,7 +1295,7 @@ textarea:focus-visible,
   }
 
   .contact-layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .footer-grid {
@@ -1390,6 +1394,19 @@ textarea:focus-visible,
   .grid-2,
   .grid-3 {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .target-grid {
+    grid-template-columns: minmax(0, 1fr);
+    padding-inline: 0;
+  }
+
+  .contact-info-panel {
+    min-width: 0;
+  }
+
+  .contact-detail-item > * {
+    min-width: 0;
   }
 
 }
