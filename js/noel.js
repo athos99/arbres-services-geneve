@@ -98,6 +98,8 @@
       </div>
     `;
 
+    const controls = christmas.querySelector('.noel-controls');
+    controls.lang = labels.lang;
     const animation = christmas.querySelector('#noel-animation');
     const flight = christmas.querySelector('.noel-flight');
     const team = christmas.querySelector('.noel-team');
@@ -139,6 +141,9 @@
     if (window.location.pathname.endsWith('/noel.html')) {
       document.body.classList.add('noel-preview');
     }
+    const hero = document.querySelector('section.hero');
+    if (hero) hero.prepend(controls);
+
     const skipLink = document.querySelector('body > .skip-link');
     if (skipLink) {
       skipLink.after(christmas);
@@ -146,7 +151,7 @@
       document.body.prepend(christmas);
     }
     setAnimationEnabled(!hasRememberedStop());
-    christmas.querySelector('.noel-controls').hidden = false;
+    controls.hidden = false;
   }
 
   function makeSnow(snow) {

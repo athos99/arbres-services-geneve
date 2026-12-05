@@ -24,6 +24,12 @@
   padding-block: 0.375rem;
 }
 
+.hero > .noel-controls {
+  position: relative;
+  z-index: 951;
+  margin-block-end: 0.75rem;
+}
+
 .noel-controls button {
   min-height: 44px;
   max-width: 100%;
@@ -268,7 +274,8 @@ body:has(:focus-visible):not(:has(.noel-controls :focus-visible)) #noel-animatio
 }
 
 @media (prefers-reduced-motion: reduce), (forced-colors: active) {
-  .noel-effects {
+  .noel-effects,
+  .noel-controls:not([hidden]) {
     display: none;
   }
 }
