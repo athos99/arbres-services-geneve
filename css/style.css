@@ -2,7 +2,7 @@
    ARBRES SERVICES GENÈVE - FEUILLE DE STYLE PRINCIPALE
    Auteur: Arbres Services Genève (Bendik Häusermann)
    Thème: Palette C - Eco-friendly/Nature (Off-white, Anthracite, Emerald, Brown, Red)
-   Accessibilité: Conforme WCAG 2.1 AA/AAA
+   Accessibilité: Objectif WCAG 2.1 AA
    ========================================================================== */
 
 :root {
@@ -1229,6 +1229,7 @@ textarea:focus-visible,
 
 /* Lien identifiable sans recourir à la couleur (WCAG 1.4.1) */
 .site-footer a {
+  color: #BDBDBD;
   text-decoration: underline !important;
   text-decoration-thickness: 1px;
   text-underline-offset: 2px;
