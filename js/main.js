@@ -43,34 +43,39 @@ function initMobileMenu() {
 
   if (!toggleBtn || !mainNav) return;
 
-  toggleBtn.addEventListener('click', () => {
-    const isExpanded = toggleBtn.getAttribute('aria-expanded') === 'true';
-    toggleBtn.setAttribute('aria-expanded', !isExpanded);
-    mainNav.classList.toggle('active');
+  function closeMenu() {
+    mainNav.classList.remove('active');
+    toggleBtn.setAttribute('aria-expanded', 'false');
+  }
 
-    if (!isExpanded) {
-      const firstLink = mainNav.querySelector('a');
-      if (firstLink) firstLink.focus();
+  toggleBtn.addEventListener('click', () => {
+    if (mainNav.classList.contains('active')) {
+      closeMenu();
+      return;
     }
+
+    toggleBtn.setAttribute('aria-expanded', 'true');
+    mainNav.classList.add('active');
+    mainNav.querySelector('a')?.focus();
   });
 
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && mainNav.classList.contains('active')) {
-      mainNav.classList.remove('active');
-      toggleBtn.setAttribute('aria-expanded', 'false');
+      closeMenu();
       toggleBtn.focus();
     }
   });
 
-  document.addEventListener('click', (e) => {
-    if (
-      mainNav.classList.contains('active') &&
-      !mainNav.contains(e.target) &&
-      !toggleBtn.contains(e.target)
-    ) {
-      mainNav.classList.remove('active');
-      toggleBtn.setAttribute('aria-expanded', 'false');
+  function closeWhenOutside(event) {
+    if (mainNav.classList.contains('active') && !mainNav.contains(event.target) && !toggleBtn.contains(event.target)) {
+      closeMenu();
     }
+  }
+
+  document.addEventListener('click', closeWhenOutside);
+  document.addEventListener('focusin', closeWhenOutside);
+  mainNav.addEventListener('click', (event) => {
+    if (mainNav.classList.contains('active') && event.target.closest('a[href]')) closeMenu();
   });
 }
 

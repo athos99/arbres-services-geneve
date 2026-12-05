@@ -142,6 +142,8 @@ a {
   position: absolute;
   top: -999px;
   left: 1rem;
+  max-inline-size: calc(100% - 2rem);
+  overflow-wrap: anywhere;
   background: #212121;
   color: #FAFAF9;
   padding: 0.75rem 1.4rem;
@@ -150,13 +152,10 @@ a {
   text-decoration: none;
   border-radius: var(--radius-sm);
   box-shadow: var(--shadow-lg);
-  transition: top 0.15s ease;
 }
 
 .skip-link:focus {
   top: 1rem;
-  outline: 3px solid var(--color-primary-light);
-  outline-offset: 4px;
 }
 
 .sr-only {
@@ -174,9 +173,7 @@ a {
 /* Anneau de focus contrasté sur tout fond (WCAG 1.4.11 / 2.4.7) */
 .topbar,
 .site-header,
-.site-footer,
-.bg-forest-dark,
-.emergency-banner {
+.site-footer {
   --focus-ring-color: var(--color-primary-light);
 }
 
@@ -626,13 +623,6 @@ textarea:focus-visible,
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  animation: pulse-ring 2s infinite;
-}
-
-@keyframes pulse-ring {
-  0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.5); }
-  70% { transform: scale(1.05); box-shadow: 0 0 0 10px rgba(255, 255, 255, 0); }
-  100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(255, 255, 255, 0); }
 }
 
 .emergency-heading {
@@ -779,6 +769,7 @@ textarea:focus-visible,
 }
 
 .bg-forest-dark .service-card {
+  --focus-ring-color: var(--color-primary-light);
   background-color: var(--color-forest-dark);
   border-color: rgba(255, 255, 255, 0.12);
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
@@ -1230,6 +1221,7 @@ textarea:focus-visible,
 /* Lien identifiable sans recourir à la couleur (WCAG 1.4.1) */
 .site-footer a {
   color: #BDBDBD;
+  overflow-wrap: anywhere;
   text-decoration: underline !important;
   text-decoration-thickness: 1px;
   text-underline-offset: 2px;
@@ -1354,6 +1346,20 @@ textarea:focus-visible,
 
   .mobile-menu-toggle {
     display: block;
+    flex-shrink: 0;
+  }
+
+  .header-wrapper {
+    gap: 0.75rem;
+  }
+
+  .logo {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .logo-text {
+    min-inline-size: 0;
   }
 
   #contact .container {
@@ -1368,6 +1374,10 @@ textarea:focus-visible,
     right: 0;
     background: #212121;
     padding: 1.5rem;
+    max-block-size: 55vh;
+    max-block-size: 55dvh;
+    overflow-y: auto;
+    scroll-padding-block: 0.5rem;
     box-shadow: var(--shadow-lg);
     border-top: 1px solid #333;
   }
@@ -1382,13 +1392,18 @@ textarea:focus-visible,
     gap: 0.75rem;
   }
 
+  .nav-list > li {
+    max-inline-size: 100%;
+  }
+
   .nav-link {
     width: 100%;
     padding: 0.5rem 0.75rem;
+    overflow-wrap: anywhere;
   }
 
   .footer-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 2rem;
   }
 
@@ -1410,6 +1425,30 @@ textarea:focus-visible,
     min-width: 0;
   }
 
+}
+
+/* Le menu défile avec la page quand la fenêtre est basse, notamment au zoom. */
+@media (max-width: 768px) and (max-height: 30em) {
+  .site-header {
+    position: static;
+  }
+
+  .header-wrapper {
+    flex-wrap: wrap;
+  }
+
+  .header-wrapper .logo {
+    flex: 1;
+  }
+
+  .main-nav {
+    position: static;
+    order: 1;
+    flex-basis: 100%;
+    max-block-size: none;
+    overflow: visible;
+    box-shadow: none;
+  }
 }
 
 @media (max-width: 400px) {
