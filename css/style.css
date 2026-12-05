@@ -200,6 +200,11 @@ textarea:focus-visible,
   border-radius: 2px !important;
 }
 
+/* La cible du lien d'évitement reçoit le focus sans anneau géant (WCAG 2.4.1) */
+#main-content:focus {
+  outline: none;
+}
+
 /* --------------------------------------------------------------------------
    STRUCTURE & CONTENEUR
    -------------------------------------------------------------------------- */
