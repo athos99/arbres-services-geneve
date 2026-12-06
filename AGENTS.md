@@ -20,14 +20,11 @@ Site vitrine de l’entreprise d’arboriculture et de paysagisme de Bendik Häu
 | Approche et valeurs | `valeurs.html` | `en/values.html` | `de/werte.html` |
 | Urgences après des intempéries | `urgence.html` | `en/emergency.html` | `de/notfall.html` |
 
-
-attention, si un lien sur une pages extérieur au site, ouvre le dans un nouvelle cible (target), il ne faut pas que l'utilisateur quitte le site.
-
-### Pages locales (14 communes × 3 langues)
+### Pages locales (20 communes × 3 langues)
 
 Chaque commune dispose d’une page locale dans les trois langues, sur le même modèle que Cologny (page de référence) :
 
-`anieres`, `bellevue`, `chene-bougeries`, `choulex`, `collonge-bellerive`, `corsier`, `genthod`, `hermance`, `pregny-chambesy`, `troinex`, `vandoeuvres`, `veyrier` (+ `cologny`).
+`anieres`, `bellevue`, `celigny`, `chene-bougeries`, `choulex`, `collex-bossy`, `collonge-bellerive`, `cologny`, `corsier`, `genthod`, `grand-saconnex`, `hermance`, `meyrin`, `pregny-chambesy`, `satigny`, `troinex`, `vandoeuvres`, `vernier`, `versoix`, `veyrier`.
 
 - Fichiers à la racine pour le français (`cologny.html`, `anieres.html`, …), dans `en/` et `de/` pour les traductions (`en/cologny.html`, `de/cologny.html`, …).
 - Structure identique d’une page à l’autre : `head` SEO complet (title, description, canonical, `hreflang` réciproques dont `x-default` vers le français, Open Graph, Twitter, favicons, JSON-LD `WebPage` + `Service`), `topbar` avec sélecteur de langue, `header` de navigation, `main` (hero, 3 cartes de prestations, section pratique avec liens officiels canton/commune, carte fondateur, section `#contact`), bandeau d’urgence, `footer` à 4 colonnes.
@@ -64,6 +61,7 @@ Chaque commune dispose d’une page locale dans les trois langues, sur le même 
 - Consultez les pages équivalentes dans les trois langues avant d’éditer un contenu partagé. Répercutez les changements de fond dans ces versions et adaptez la formulation à chaque langue (français de Suisse romande, anglais britannique, allemand de Suisse avec `ss`).
 - Préservez les noms propres, les coordonnées, les engagements et les caractéristiques des prestations. Vérifiez leurs occurrences dans le texte, les liens `tel:` et `mailto:`, les titres, les métadonnées et les blocs JSON-LD concernés.
 - Les en-têtes, pieds de page, sélecteurs de langue et bandeaux d’urgence sont écrits dans chaque fichier. Lors d’un changement commun, vérifiez toutes leurs copies ainsi que `aria-current="page"` sur les liens de la page active.
+- Les liens vers un domaine externe (autre que `arbres-services-geneve.ch`), par exemple `ge.ch` ou les sites des communes, doivent s’ouvrir dans un nouvel onglet (`target="_blank"` avec `rel="noopener noreferrer"`) afin que l’utilisateur ne quitte pas le site. Les pages locales actuelles ne respectent pas encore cette règle : appliquez-la lors de leur création ou de leur retouche.
 - Gardez les URL et ancres stables. Les pages d’accueil pointent vers `#elagage`, `#fruitiers`, `#abattage`, `#paysagisme` et `#transport` sur leur page Prestations, et vers `#collaborateurs` sur leur page Équipe. Les trois pages d’accueil ont des URL canoniques terminées par `/`.
 - Pour une modification d’URL ou de langue, vérifiez ensemble les liens de navigation, la balise canonique, les liens réciproques `hreflang`, les métadonnées de partage, le JSON-LD et `sitemap.xml`. `x-default` pointe vers la page française équivalente. Les codes HTML et `hreflang` sont du type `fr-CH`, tandis qu’Open Graph emploie `fr_CH`. `robots.txt` référence le sitemap de production.
 - Conservez `<!DOCTYPE html>`, l’encodage UTF-8 et la structure des titres (un seul `<h1>` par page). Rédigez les textes alternatifs et libellés d’accessibilité dans la langue de la page. Gardez les liens relatifs utilisables lorsque le site est servi dans un sous-dossier.
